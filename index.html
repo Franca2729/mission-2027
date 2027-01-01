@@ -1,34 +1,47 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin">
-<title>極秘任務 二〇二七</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="theme-color" content="#0b0a09">
+<title>極秘指令 2027.01.02</title>
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#1d2420;color:#efe7d3;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.8;min-height:100vh}
-main{max-width:460px;margin:0 auto;padding:28px 20px 64px}
-header{border-bottom:3px double #a8987a;padding-bottom:16px;margin-bottom:24px}
-h1{font-size:30px;letter-spacing:.12em;line-height:1.4}
-h2{font-size:22px;line-height:1.5;margin-bottom:10px}
-.step{display:flex;gap:8px;margin-top:12px}
-.step i{flex:1;height:6px;background:#3c4740}.step i.on{background:#d9503a}
-.paper{background:#efe5cb;color:#25211a;padding:22px 18px;border-radius:3px;margin:18px 0}
-.code{font-size:28px;text-align:center;line-height:1.9;font-variant-numeric:tabular-nums}
-.ex{text-align:center;border-bottom:1px solid #b5a684;padding-bottom:12px;margin-bottom:12px}
-.heard{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #c9bb9a;padding:9px 0;font-size:18px}
-.heard:last-child{border:0}.heard b{color:#b2331f;white-space:nowrap}
-label{display:block;margin-bottom:6px}
-input{width:100%;font:inherit;font-size:20px;padding:12px;border:2px solid #a8987a;background:#fffaf0;color:#25211a;border-radius:3px}
-button,.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:bold;padding:13px;margin-top:12px;border:0;border-radius:3px;background:#c8402b;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.6}
-button.sub{background:none;border:1px solid #a8987a;color:#efe7d3;font-weight:normal;font-size:16px}
-:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
-.msg{min-height:1.8em;margin-top:10px;color:#ffb3a3}
-.hint{border-left:3px solid #f2c14e;padding-left:12px;margin-top:14px}
-.pin{font-size:40px;letter-spacing:.25em;text-align:center;font-family:ui-monospace,monospace}
-.sheep{display:block;width:150px;margin:6px auto 14px}
+body{--r:#c8281e;--g:#cda85f;--w:#f0eadd;background:#0b0a09;color:var(--w);font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;font-size:17px;line-height:1.85;min-height:100vh;transition:background 1.2s}
+main{max-width:460px;margin:0 auto;padding:20px 20px 64px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--g);margin-bottom:30px;color:var(--g);font-size:14px}
+#pg{display:flex;gap:6px}#pg i{width:26px;height:4px;background:#3a332a}#pg i.on{background:var(--r)}
+h1{font-size:clamp(32px,10vw,44px);line-height:1.35;margin:9vh 0 34px}h1 small{display:block;font-size:20px;color:var(--g);font-weight:normal;letter-spacing:.08em}
+h2{font-size:28px;line-height:1.4;margin-bottom:18px}h2 small{display:block;color:var(--r);font-size:17px}
+h2 small,.key{filter:brightness(1.35)}
+.tx p{margin-bottom:1.1em;white-space:pre-line;font-size:18px}.tx s{text-decoration:none;opacity:0}.tx s.v{opacity:1}
+.doc{border:1px solid var(--g);border-left-width:5px;padding:18px 14px;margin:20px 0;background:#171410}
+.cap{text-align:center}.code{text-align:center;font-size:29px;line-height:1.5;margin-top:8px;white-space:nowrap}.code i{color:var(--g);font-style:normal;font-size:20px}
+.verse p+p{margin-top:1em}
+.eto{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3a332a;border:1px solid #3a332a;margin-bottom:26px}
+.eto li{background:#0b0a09;text-align:center;padding:7px 2px;font-size:16px}.eto b{color:var(--g);font-weight:normal;margin-right:7px}
+.key{border-left:4px solid var(--r);padding-left:12px;margin:16px 0;color:#f0eadd;filter:none}
+.sus{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.sus li{background:#efe8d8;color:#1b1714;padding:12px 10px 10px;display:flex;flex-direction:column}
+.sus svg{width:60px;fill:#1b1714;display:block;margin:0 auto}.sus h3{font-size:17px;text-align:center;border-bottom:2px solid var(--r);margin-bottom:8px}
+.say{font-size:16px;line-height:1.55;flex:1}.loc{font-size:13px;margin-top:10px;line-height:1.5}.loc b{display:block;font-size:18px}
+label.l{display:block;margin:24px 0 8px}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border:1px solid var(--g);background:#171410;color:var(--w);border-radius:0}
+.pin{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pin span{height:72px;border:1px solid var(--g);background:#171410;font-size:38px;display:flex;align-items:center;justify-content:center}
+.pin span.cur{border:2px solid var(--w)}.pin input{position:absolute;inset:0;height:100%;opacity:0;font-size:20px}
+button,.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:bold;padding:13px;margin-top:16px;border:0;border-radius:2px;background:var(--r);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55}button.sub{background:none;border:1px solid #6d5d3c;color:var(--w);font-weight:normal;font-size:16px;margin-top:22px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}.late{opacity:0;pointer-events:none;transition:opacity .6s}.late.v{opacity:1;pointer-events:auto}
+.msg{min-height:1.9em;margin-top:10px;color:#ff9a8c}.hint{border-left:3px solid var(--g);padding-left:12px;margin-top:14px}
+#cut{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .35s;color:var(--g)}
+#cut.v{opacity:1;pointer-events:auto}#cut u{display:block;width:150px;height:3px;background:#3a332a;overflow:hidden}#cut u:after{content:"";display:block;width:45%;height:100%;background:var(--r);animation:bar 1s linear infinite}#cut.mute>*{visibility:hidden}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+#end{position:fixed;inset:0;background:#000;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#end .ng{font-size:min(21vw,110px);font-weight:bold;color:#e0281c;line-height:1.2;white-space:nowrap;animation:tt .35s both}#end .bt{font-size:19px;margin-top:22px;opacity:0;transition:opacity .8s}#end .bt.v{opacity:1}
+#end .hq{text-align:left;width:100%;max-width:400px}#end .hq h2{color:var(--g);font-size:21px;border-bottom:1px solid var(--g);padding-bottom:8px}
+body.warm{background:#fbf3e2;color:#33231b}body.warm header{display:none}
+.fin{text-align:center;padding-top:16px}.fin .sun{display:block;width:100%;max-width:330px;margin:10px auto 22px}.fin h1{margin:0;color:#a87716;font-size:clamp(24px,7.6vw,34px);white-space:nowrap}.fin h2{font-size:29px;margin-bottom:10px;white-space:nowrap}.fin p{white-space:pre-line;font-size:19px}
+.fin .panel{border:2px solid var(--r);background:#fff;padding:16px;margin-top:22px}.fin .panel p{font-size:16px;white-space:normal}.num{font-size:42px!important;letter-spacing:.22em;padding-left:.22em;font-family:ui-monospace,monospace;line-height:1.4}body.warm :focus-visible{outline-color:#33231b}
 .bad{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-@media(prefers-reduced-motion:reduce){.bad{animation:none}}
+@media(prefers-reduced-motion:reduce){.bad,#end .ng,#cut u:after{animation:none}}
 #op{position:fixed;inset:0;z-index:9;background:#0c0a08;overflow:hidden;color:#f6e6c4;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .8s}
 #op.out{opacity:0}#op .gate{padding:24px;max-width:340px;position:relative}
 #op svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
@@ -51,26 +64,49 @@ button.sub{background:none;border:1px solid #a8987a;color:#efe7d3;font-weight:no
 #sp.free{position:relative;left:0;right:0;bottom:0;width:200px;margin:0 auto 32px;z-index:1}#sp.free button{display:block}body.music main{min-height:0}body.music #op.play .skip{bottom:auto;top:16px}
 @media(prefers-reduced-motion:reduce){#op.play .ttl{animation:fade .1s calc(var(--t) - var(--o)) both}#op.play .sun,#op.play .walk{transition:none}@keyframes fade{from{opacity:0}to{opacity:1}}}
 </style></head><body><main>
-<header><h1>極秘任務<br>二〇二七</h1><div class="step" id="step" aria-hidden="true"><i></i><i></i><i></i></div></header>
-<section id="app" aria-live="polite">読み込み中…</section>
-</main><script>
-const app=document.getElementById('app'),enc=new TextEncoder(),dec=new TextDecoder();
-const token=location.hash.slice(1);
+<header><span>機密通信 No.08</span><span id="pg" aria-hidden="true"><i></i><i></i><i></i></span></header>
+<section id="app">通信中…</section>
+</main><div id="cut" aria-hidden="true"><span>通信中</span><u></u></div><script>
+const $=x=>document.getElementById(x),app=$('app'),enc=new TextEncoder(),dec=new TextDecoder(),W=ms=>new Promise(r=>setTimeout(r,ms));
+const token=location.hash.slice(1),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let stopMusic=()=>{};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const SHEEP='<svg class="sheep" viewBox="0 0 150 110" role="img" aria-label="ひつじ"><g fill="#efe7d3"><circle cx="50" cy="50" r="24"/><circle cx="75" cy="38" r="25"/><circle cx="100" cy="50" r="24"/><circle cx="62" cy="66" r="22"/><circle cx="90" cy="66" r="22"/></g><g fill="#0e120f"><rect x="56" y="82" width="8" height="22"/><rect x="88" y="82" width="8" height="22"/><ellipse cx="116" cy="50" rx="15" ry="19"/><ellipse cx="102" cy="38" rx="9" ry="5" transform="rotate(25 102 38)"/></g><rect x="106" y="42" width="27" height="9" rx="3" fill="#c8402b"/></svg>';
-const Q=[
-{t:'任務一 暗号を読み解け',b:'<p>本部から短い暗号が届いた。</p><div class="paper"><div class="ex">今年は「8」。<br>よって 8-3 は「じ」である。</div><div class="code">8-1<br>6-1<br>5-2</div></div>',l:'3文字の言葉',h:['12でひと回りするものを思い出せ。今年はその8番目だ。','左の数字は十二支の順番(ね=1、うし=2…)。右の数字は、その読みの何文字目か。']},
-{t:'任務二 聞き間違いを正せ',b:'<p>海外の協力者が日本語を聞き取ってくれた。だが、どうも耳が怪しい。正しい日本語に直し、丸数字の文字を上から読め。</p><div class="paper"><div class="heard"><span>「カッガ・ミモゥチ」</span><b>①</b></div><div class="heard"><span>「ハッツ・モゥデ」</span><b>②</b></div><div class="heard"><span>「カドゥ・マッツ」</span><b>②</b></div><div class="heard"><span>「オゾゥ・ニ」</span><b>③</b></div></div>',l:'4文字の言葉',h:['声に出して読んでみよ。どれもこの時期のものだ。','ひらがなに直してから数える。「はつもうで」の②は「つ」。']},
-{t:'任務三 羊を見つけ出せ',b:'<p>最後の手がかりは、この画面にはない。ポチ袋に入っていた<b>漢字だらけの紙</b>を取り出せ。</p><div class="paper"><p>群れに羊がまぎれている。<br>羊だけを追い、左上から順に読め。</p></div>',l:'8文字の言葉',h:['漢字の形をよく見よ。「羊」という字が入っているものがある。','羊はしっぽを隠していることもある。「美」の上半分も羊だ。全部で8匹いる。']}];
 const small={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ'};
-const norm=s=>s.normalize('NFKC').replace(/[\s。、.,!?「」・]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[ぁぃぅぇぉっゃゅょ]/g,c=>small[c]);
-const open_=async(key,o)=>dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.ct)));
+const norm=s=>s.normalize('NFKC').replace(/[\s。、.,!?「」・\-ー]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[ぁぃぅぇぉっゃゅょ]/g,c=>small[c]);
+const unseal=async(key,o)=>dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.ct)));
 const raw=k=>crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt']);
-async function derive(i,prev,ans,salt){const b=await crypto.subtle.importKey('raw',enc.encode([token,i,prev,ans].join('|')),'PBKDF2',false,['deriveKey']);
-return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(salt),iterations:100000},b,{name:'AES-GCM',length:256},false,['decrypt'])}
-let data,keys=[];const SK='nazo2027';
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify({token,keys}))}catch{}};
-const prog=n=>document.querySelectorAll('#step i').forEach((e,i)=>e.classList.toggle('on',i<n));
+async function derive(i,prev,ans){const b=await crypto.subtle.importKey('raw',enc.encode([token,i,prev,ans].join('|')),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(data.salt),iterations:100000},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+let data,st={token,keys:[]},C=[];const SK='mission2027v2';
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch{}};
+const prog=n=>document.querySelectorAll('#pg i').forEach((e,i)=>e.classList.toggle('on',i<n));
+async function load(){const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+// 1文字ずつ表示。画面をタップすると全文を出す
+async function type(el,lines){el.classList.add('tx');const all=[];for(const l of lines){const p=document.createElement('p');for(const c of l){const s=document.createElement('s');s.textContent=c;p.append(s);all.push([s,c])}all.push([null]);el.append(p)}
+let fast=calm;const f=()=>fast=true;await W(60);addEventListener('pointerdown',f);for(const[s,c]of all){if(s)s.className='v';if(!fast)await W(!s?420:'。、…'.includes(c)?190:48)}removeEventListener('pointerdown',f)}
+async function cut(fn,ms=1100,mute){$('cut').className='v'+(mute?' mute':'');await W(380);await W(calm?0:ms);scrollTo(0,0);fn();await W(120);$('cut').className=mute?'mute':''}
+async function report(lines,btn,next){app.innerHTML='<div id="t"></div><button class="late" id="n"></button>';const n=$('n');n.textContent=btn;n.onclick=()=>{n.disabled=true;next()};await W(calm?0:500);if(!$('t'))return;await type($('t'),lines);n.classList.add('v')}
+function start(){prog(0);app.innerHTML='<h1>極秘指令<small>2027.01.02</small></h1><div id="r"></div>';const keep=app.firstChild;
+report(C[0].brief,'任務を開始する',()=>cut(()=>quiz(0)));app.prepend(keep)}
+function quiz(i){prog(i);const q=C[i].q;let h=0,busy=false;
+app.innerHTML='<h2><small>'+q.no+'</small>'+q.t+'</h2>'+q.b+'<form id="f"><label class="l" for="a">'+q.l+'</label>'+(q.pin?'<div class="pin" id="pb"><span></span><span></span><span></span><span></span><input id="a" inputmode="numeric" maxlength="4" autocomplete="off"></div>':'<input id="a" autocomplete="off" autocapitalize="off" enterkeyhint="done">')+'<button id="ok">送信する</button><p class="msg" id="m" role="status"></p></form><div id="hs" aria-live="polite"></div><button class="sub" id="hb">ヒントを見る(1/2)</button>';
+const a=$('a');if(q.pin){const d=()=>{a.value=a.value.normalize('NFKC').replace(/\D/g,'').slice(0,4);[...$('pb').querySelectorAll('span')].forEach((s,k)=>{s.textContent=a.value[k]||'';s.classList.toggle('cur',document.activeElement===a&&k===Math.min(a.value.length,3))})};a.oninput=e=>{if(!e.isComposing)d()};a.addEventListener('compositionend',d);a.onfocus=a.onblur=d}
+$('hb').onclick=()=>{const p=document.createElement('p');p.className='hint';p.textContent=q.h[h++];$('hs').append(p);if(h>1)$('hb').remove();else $('hb').textContent='ヒントを見る(2/2)'};
+$('f').onsubmit=async e=>{e.preventDefault();const v=norm(a.value);if(!v||busy)return;if(q.pin&&v.length<4){$('m').textContent='4桁の数字を入力せよ。';return}busy=true;$('ok').disabled=true;$('m').textContent='照合中…';a.blur();const t=W(calm?0:700);
+for(const w of data.stages[i].wraps){let k;try{k=await unseal(await derive(i,st.keys[i-1]||'',v),w)}catch{continue}
+C[i+1]=JSON.parse(await unseal(await raw(k),data.stages[i].c));st.keys[i]=k;save();await t;return passed(i)}
+await t;busy=false;$('ok').disabled=false;$('m').textContent='照合失敗。もう一度考えよ。';a.classList.remove('bad');void a.offsetWidth;(q.pin?$('pb'):a).classList.add('bad');setTimeout(()=>$('pb')&&$('pb').classList.remove('bad'),400)}}
+function passed(i){if(i===2){stopMusic();return cut(ending,900,true)}cut(()=>ok(i))}
+function ok(i){prog(i+1);const c=C[i+1];report(c.ok,c.btn,()=>{if(i===1){st.got=true;save()}cut(()=>quiz(i+1))})}
+async function ending(){prog(3);const c=C[3],e=document.createElement('div');app.innerHTML='';e.id='end';document.body.append(e);await W(700);
+e.innerHTML='<div class="ng"></div><div class="bt"></div>';e.firstChild.textContent=c.fail;e.lastChild.textContent=c.but;await W(2300);e.lastChild.classList.add('v');await W(3000);
+e.innerHTML='';await W(600);e.innerHTML='<div class="hq"><h2></h2><div></div></div>';e.querySelector('h2').textContent=c.hq;await W(500);await type(e.querySelector('.hq div'),c.lines);await W(1900);
+st.ended=true;save();complete();e.style.transition='opacity 1.4s';e.style.opacity=0;await W(1400);e.remove()}
+const SHEEP='<svg class="sun" viewBox="0 0 330 210" role="img" aria-label="初日の出とひつじ"><circle cx="165" cy="105" r="92" fill="#d93a26"/><path d="M0 172Q80 138 165 160T330 150V210H0Z" fill="#e2b04a"/><g fill="#fffdf7" stroke="#33231b" stroke-width="3"><path d="M128 92a20 20 0 0 1 30-14a22 22 0 0 1 36 2a20 20 0 0 1 24 26a19 19 0 0 1-8 34a22 22 0 0 1-34 8a24 24 0 0 1-36-3a20 20 0 0 1-22-22a20 20 0 0 1 10-31z"/></g><g fill="#33231b"><rect x="146" y="148" width="8" height="24" rx="3"/><rect x="182" y="148" width="8" height="24" rx="3"/><ellipse cx="222" cy="106" rx="18" ry="22"/><ellipse cx="203" cy="93" rx="11" ry="6" transform="rotate(25 203 93)"/></g><g fill="none" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"><path d="M214 102q4-5 8 0M227 102q4-5 7 0M219 115q5 5 10 0"/></g></svg>';
+function complete(){document.body.classList.add('warm');document.querySelector('meta[name=theme-color]').content='#fbf3e2';scrollTo(0,0);const c=C[3];app.innerHTML='<div class="fin"><h1></h1>'+SHEEP+'<h2></h2><p></p><button id="g"></button><div id="pz" aria-live="polite"></div></div>';
+app.querySelector('h1').textContent=c.done;app.querySelector('h2').textContent=c.ny;app.querySelector('p').textContent=c.wish;const g=$('g');g.textContent=c.btn;
+g.onclick=async()=>{g.disabled=true;let p;try{p=JSON.parse(await unseal(await raw(st.keys[2]),(await load()).prize))}catch{$('pz').innerHTML='<div class="panel"><p>通信に失敗しました。電波のよい場所で、もう一度押してください。</p></div>';g.disabled=false;return}
+if(!p.link){$('pz').innerHTML='<div class="panel"><p>お年玉はいま準備中です。渡した人に「任務完了」と伝えてください。</p></div>';g.disabled=false;return}
+g.remove();$('pz').innerHTML='<div class="panel">'+(p.pin?'<p>PayPayのパスコード</p><p class="num"></p><p>聞かれたら入力してください。3回間違えると受け取れなくなります。</p>':'<p>PayPayアプリが開きます。</p>')+'<a class="go" rel="noreferrer">PayPayで受け取る</a></div>';$('pz').querySelector('a').href=p.link;if(p.pin)$('pz').querySelector('.num').textContent=p.pin;$('pz').scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})}}
 // オープニング曲(オリジナル。音源ファイルは使わず、その場で合成する)
 function score(c,out){const t0=c.currentTime+.08,B=.4,n=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=n.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 const env=(t,a,d,v)=>{const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g};
@@ -84,36 +120,22 @@ const e=t0+16*B;drum(e,.8);tick(e,.3);for(const m of[38,50,57,62,66,74])str(m,e,
 // YouTubeの公式配信音源と、曲が始まってから題字を出すまでの秒数(聞きながら調整する)
 const TRACK='MuGFcUggtDs',TITLE_AT=15.8;
 // [文, 曲が始まって何秒で出すか]。LONG=本物の曲、SHORT=予備の曲
-const LONG=[['ひつじ年、最初の指令。',.8],['ある物資が、砂漠に消えた。',3.9],['手がかりは、ポチ袋の中にある。',7],['信じるのは、己のひらめきのみ。',10.1],['任務、開始。',13.1]],SHORT=[['ひつじ年、最初の指令。',.5],['信じるのは、己のひらめきのみ。',3]];
+const LONG=[['ひつじ年、最初の指令。',.8],['お年玉が、消えた。',3.9],['内部に、裏切り者がいる。',7],['信じるのは、己のひらめきのみ。',10.1],['任務、開始。',13.1]],SHORT=[['ひつじ年、最初の指令。',.5],['信じるのは、己のひらめきのみ。',3]];
 function opening(){const o=document.createElement('div');o.id='op';o.innerHTML='<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0a"/><stop offset=".7" stop-color="#a33b1c"/></linearGradient></defs><rect width="400" height="800" fill="url(#sk)"/><circle class="sun" cx="200" cy="540" r="80" fill="#f2b04a"/><path d="M0 590Q110 510 220 575T400 540V800H0Z" fill="#6b2a15"/><path d="M0 660Q130 570 250 650T400 620V800H0Z" fill="#35150c"/><g fill="#0c0a08"><path d="M0 735Q170 655 400 720V800H0Z"/><g class="walk"><circle cx="182" cy="672" r="10"/><circle cx="194" cy="667" r="11"/><circle cx="205" cy="673" r="10"/><ellipse cx="217" cy="669" rx="7" ry="8"/><path d="M182 678h4v18h-4zM202 678h4v18h-4z"/></g></g></svg><div id="ls"></div><div class="ttl">MEEVANT<small>極秘任務</small></div><div class="gate g1"><p>音が流れます。<br>周囲に人がいないことを確認し、<br><b>▶を押して任務を開始せよ。</b></p><p style="font-size:14px;margin-top:10px">広告が流れたら、それは敵の妨害工作だ。<br>「スキップ」で突破せよ。</p></div><div class="gate g2"><button id="go">曲が始まらないときはこちら</button></div><button class="skip">スキップ</button>';document.body.append(o);
 let c,end=false,on=false,ctl;
 const sp=document.createElement('div');sp.id='sp';sp.innerHTML='<button>曲を閉じる</button><div></div>';document.body.append(sp);document.body.classList.add('music');
-const shut=()=>{try{ctl&&ctl.destroy()}catch{}sp.remove();document.body.classList.remove('music')};sp.querySelector('button').onclick=shut;
+const shut=()=>{try{ctl&&ctl.destroy()}catch{}sp.remove();document.body.classList.remove('music')};sp.querySelector('button').onclick=shut;stopMusic=shut;
 const fin=()=>{if(end)return;end=true;start();sp.classList.add('free');o.classList.add('out');setTimeout(()=>{o.remove();c&&c.close()},800)};
 const roll=(t,off,ls=LONG,hold=6)=>{on=true;o.querySelector('#ls').innerHTML=ls.map(([x,d])=>'<p class="line" style="--d:'+d+'s">'+x+'</p>').join('');o.style.setProperty('--t',t+'s');o.style.setProperty('--o',off+'s');o.classList.add('play');setTimeout(fin,(t-off+hold)*1000)};
 window.onYouTubeIframeAPIReady=()=>{if(on)return;ctl=new YT.Player(sp.lastChild,{videoId:TRACK,width:'100%',height:200,playerVars:{playsinline:1,rel:0},events:{
 onStateChange:e=>{if(e.data!==1||on)return;const w=setInterval(()=>{if(on||end)return clearInterval(w);const p=ctl.getCurrentTime();if(p>0){clearInterval(w);sp.classList.add('dock');roll(TITLE_AT,Math.min(p,2))}},60)},
 onError:()=>{o.querySelector('.g1').textContent='曲を読み込めませんでした。下のボタンから開始せよ。'}}})};
 const js=document.createElement('script');js.src='https://www.youtube.com/iframe_api';js.async=true;document.head.append(js);
-o.querySelector('#go').onclick=()=>{if(on)return;shut();try{c=new(window.AudioContext||webkitAudioContext)();c.resume();const g=c.createGain(),l=c.createDynamicsCompressor();g.gain.value=.8;g.connect(l);l.connect(c.destination);score(c,g)}catch{}roll(6.4,0,SHORT,4.1)};
+o.querySelector('#go').onclick=()=>{if(on)return;shut();try{c=new(window.AudioContext||webkitAudioContext)();c.resume().catch(()=>{});const g=c.createGain(),l=c.createDynamicsCompressor();g.gain.value=.8;g.connect(l);l.connect(c.destination);score(c,g)}catch{}roll(6.4,0,SHORT,4.1)};
 o.querySelector('.skip').onclick=fin}
-function start(){prog(0);app.innerHTML=SHEEP+'<h2>あけましておめでとう。</h2><p>突然だが、きみに任務を頼みたい。</p><p>この先に、ひつじが守る<b>ある物資</b>を隠した。手に入れるには、3つの謎を解く必要がある。</p><p>ポチ袋の中身は、捨てずに手元へ置いておくこと。</p><button id="b">任務を受ける</button>';
-document.getElementById('b').onclick=()=>quiz(0)}
-function quiz(i){prog(i);const q=Q[i];let h=0;
-app.innerHTML='<h2>'+q.t+'</h2>'+q.b+'<form id="f"><label for="a">答え('+q.l+')</label><input id="a" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button id="ok">答える</button><p class="msg" id="m" role="status"></p></form><div id="hs"></div><button class="sub" id="hb">ヒントを見る(1/2)</button>';
-scrollTo(0,0);const $=x=>document.getElementById(x);
-$('hb').onclick=()=>{const p=document.createElement('p');p.className='hint';p.textContent=q.h[h++];$('hs').append(p);if(h>1)$('hb').remove();else $('hb').textContent='ヒントを見る(2/2)'};
-$('f').onsubmit=async e=>{e.preventDefault();const v=norm($('a').value);if(!v)return;$('ok').disabled=true;$('m').textContent='照合中…';
-for(const w of data.stages[i].wraps){try{const k=await open_(await derive(i,keys[i-1]||'',v,data.salt),w);keys[i]=k;save();const d=await open_(await raw(k),data.stages[i].done);return done(i,d)}catch{}}
-$('ok').disabled=false;$('m').textContent='違うようだ。もう一度考えてみよう。';$('a').classList.remove('bad');void $('a').offsetWidth;$('a').classList.add('bad')}}
-function done(i,d){prog(i+1);scrollTo(0,0);app.innerHTML='<h2>正解だ。</h2><div class="paper"><p id="d"></p></div><button id="n">'+(i<2?'次の任務へ':'物資を受け取る')+'</button>';
-document.getElementById('d').textContent=d;document.getElementById('n').onclick=()=>i<2?quiz(i+1):final()}
-async function final(){prog(3);scrollTo(0,0);let p;try{data=await load();p=JSON.parse(await open_(await raw(keys[2]),data.prize))}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>電波のよい場所で、ページを開き直してほしい。解いたところまでは残っている。</p>';return}
-app.innerHTML=SHEEP+'<h2>任務、おつかれさま。</h2><p>ひつじが守っていた物資は、<b>お年玉</b>でした。今年もよろしく!</p>'+(p.link?'<div class="paper">'+(p.pin?'<p>パスコード</p><p class="pin" id="p"></p><p>PayPayで聞かれたら入力。3回間違えると受け取れなくなるので注意。</p>':'<p>下のボタンからPayPayで受け取れます。</p>')+'</div><a class="go" id="g" rel="noreferrer">PayPayで受け取る</a><p style="margin-top:14px">受け取りには期限があるので、お早めに。</p>':'<div class="paper"><p>物資はいま準備中。渡した人に「解けた」と伝えてください。</p></div>');
-if(p.link){document.getElementById('g').href=p.link;if(p.pin)document.getElementById('p').textContent=p.pin}}
-async function load(){const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 (async()=>{if(!token){app.innerHTML='<h2>入口が違うようだ。</h2><p>ポチ袋に入っていたQRコードから開いてください。</p>';return}
-try{data=await load()}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>ページを開き直してください。</p>';return}
-try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.token===token)keys=s.keys}catch{}
-keys.length>=3?final():keys.length?quiz(keys.length):opening()})();
+try{data=await load()}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>電波のよい場所で、ページを開き直してください。</p>';return}
+try{C[0]=JSON.parse(await unseal(await derive('first','',''),data.first))}catch{app.innerHTML='<h2>入口が違うようだ。</h2><p>QRコードをもう一度読み取ってください。</p>';return}
+try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.token===token){for(let i=0;i<s.keys.length;i++)C[i+1]=JSON.parse(await unseal(await raw(s.keys[i]),data.stages[i].c));st=s}}catch{C.length=1}
+const n=st.keys.length;if(n>2)st.ended?complete():ending();else if(n===2)st.got?quiz(2):ok(1);else if(n)quiz(1);else opening()})();
 </script></body></html>
