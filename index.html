@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>極秘任務 二〇二七</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1d2420;color:#efe7d3;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.8;min-height:100vh}
+main{max-width:460px;margin:0 auto;padding:28px 20px 64px}
+header{border-bottom:3px double #a8987a;padding-bottom:16px;margin-bottom:24px}
+h1{font-size:30px;letter-spacing:.12em;line-height:1.4}
+h2{font-size:22px;line-height:1.5;margin-bottom:10px}
+.step{display:flex;gap:8px;margin-top:12px}
+.step i{flex:1;height:6px;background:#3c4740}.step i.on{background:#d9503a}
+.paper{background:#efe5cb;color:#25211a;padding:22px 18px;border-radius:3px;margin:18px 0}
+.code{font-size:28px;text-align:center;line-height:1.9;font-variant-numeric:tabular-nums}
+.ex{text-align:center;border-bottom:1px solid #b5a684;padding-bottom:12px;margin-bottom:12px}
+.heard{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #c9bb9a;padding:9px 0;font-size:18px}
+.heard:last-child{border:0}.heard b{color:#b2331f;white-space:nowrap}
+label{display:block;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border:2px solid #a8987a;background:#fffaf0;color:#25211a;border-radius:3px}
+button,.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:bold;padding:13px;margin-top:12px;border:0;border-radius:3px;background:#c8402b;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6}
+button.sub{background:none;border:1px solid #a8987a;color:#efe7d3;font-weight:normal;font-size:16px}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.msg{min-height:1.8em;margin-top:10px;color:#ffb3a3}
+.hint{border-left:3px solid #f2c14e;padding-left:12px;margin-top:14px}
+.pin{font-size:40px;letter-spacing:.25em;text-align:center;font-family:ui-monospace,monospace}
+.sheep{display:block;width:150px;margin:6px auto 14px}
+.bad{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.bad{animation:none}}
+</style></head><body><main>
+<header><h1>極秘任務<br>二〇二七</h1><div class="step" id="step" aria-hidden="true"><i></i><i></i><i></i></div></header>
+<section id="app" aria-live="polite">読み込み中…</section>
+</main><script>
+const app=document.getElementById('app'),enc=new TextEncoder(),dec=new TextDecoder();
+const token=location.hash.slice(1);
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SHEEP='<svg class="sheep" viewBox="0 0 150 110" role="img" aria-label="ひつじ"><g fill="#efe7d3"><circle cx="50" cy="50" r="24"/><circle cx="75" cy="38" r="25"/><circle cx="100" cy="50" r="24"/><circle cx="62" cy="66" r="22"/><circle cx="90" cy="66" r="22"/></g><g fill="#0e120f"><rect x="56" y="82" width="8" height="22"/><rect x="88" y="82" width="8" height="22"/><ellipse cx="116" cy="50" rx="15" ry="19"/><ellipse cx="102" cy="38" rx="9" ry="5" transform="rotate(25 102 38)"/></g><rect x="106" y="42" width="27" height="9" rx="3" fill="#c8402b"/></svg>';
+const Q=[
+{t:'任務一 暗号を読み解け',b:'<p>本部から短い暗号が届いた。</p><div class="paper"><div class="ex">今年は「8」。<br>よって 8-3 は「じ」である。</div><div class="code">8-1<br>6-1<br>5-2</div></div>',l:'3文字の言葉',h:['12でひと回りするものを思い出せ。今年はその8番目だ。','左の数字は十二支の順番(ね=1、うし=2…)。右の数字は、その読みの何文字目か。']},
+{t:'任務二 聞き間違いを正せ',b:'<p>海外の協力者が日本語を聞き取ってくれた。だが、どうも耳が怪しい。正しい日本語に直し、丸数字の文字を上から読め。</p><div class="paper"><div class="heard"><span>「カッガ・ミモゥチ」</span><b>①</b></div><div class="heard"><span>「ハッツ・モゥデ」</span><b>②</b></div><div class="heard"><span>「カドゥ・マッツ」</span><b>②</b></div><div class="heard"><span>「オゾゥ・ニ」</span><b>③</b></div></div>',l:'4文字の言葉',h:['声に出して読んでみよ。どれもこの時期のものだ。','ひらがなに直してから数える。「はつもうで」の②は「つ」。']},
+{t:'任務三 羊を見つけ出せ',b:'<p>最後の手がかりは、この画面にはない。ポチ袋に入っていた<b>漢字だらけの紙</b>を取り出せ。</p><div class="paper"><p>群れに羊がまぎれている。<br>羊だけを追い、左上から順に読め。</p></div>',l:'8文字の言葉',h:['漢字の形をよく見よ。「羊」という字が入っているものがある。','羊はしっぽを隠していることもある。「美」の上半分も羊だ。全部で8匹いる。']}];
+const small={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ'};
+const norm=s=>s.normalize('NFKC').replace(/[\s。、.,!?「」・]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[ぁぃぅぇぉっゃゅょ]/g,c=>small[c]);
+const open_=async(key,o)=>dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.ct)));
+const raw=k=>crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt']);
+async function derive(i,prev,ans,salt){const b=await crypto.subtle.importKey('raw',enc.encode([token,i,prev,ans].join('|')),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(salt),iterations:100000},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+let data,keys=[];const SK='nazo2027';
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify({token,keys}))}catch{}};
+const prog=n=>document.querySelectorAll('#step i').forEach((e,i)=>e.classList.toggle('on',i<n));
+function start(){prog(0);app.innerHTML=SHEEP+'<h2>あけましておめでとう。</h2><p>突然だが、きみに任務を頼みたい。</p><p>この先に、ひつじが守る<b>ある物資</b>を隠した。手に入れるには、3つの謎を解く必要がある。</p><p>ポチ袋の中身は、捨てずに手元へ置いておくこと。</p><button id="b">任務を受ける</button>';
+document.getElementById('b').onclick=()=>quiz(0)}
+function quiz(i){prog(i);const q=Q[i];let h=0;
+app.innerHTML='<h2>'+q.t+'</h2>'+q.b+'<form id="f"><label for="a">答え('+q.l+')</label><input id="a" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button id="ok">答える</button><p class="msg" id="m" role="status"></p></form><div id="hs"></div><button class="sub" id="hb">ヒントを見る(1/2)</button>';
+scrollTo(0,0);const $=x=>document.getElementById(x);
+$('hb').onclick=()=>{const p=document.createElement('p');p.className='hint';p.textContent=q.h[h++];$('hs').append(p);if(h>1)$('hb').remove();else $('hb').textContent='ヒントを見る(2/2)'};
+$('f').onsubmit=async e=>{e.preventDefault();const v=norm($('a').value);if(!v)return;$('ok').disabled=true;$('m').textContent='照合中…';
+for(const w of data.stages[i].wraps){try{const k=await open_(await derive(i,keys[i-1]||'',v,data.salt),w);keys[i]=k;save();const d=await open_(await raw(k),data.stages[i].done);return done(i,d)}catch{}}
+$('ok').disabled=false;$('m').textContent='違うようだ。もう一度考えてみよう。';$('a').classList.remove('bad');void $('a').offsetWidth;$('a').classList.add('bad')}}
+function done(i,d){prog(i+1);scrollTo(0,0);app.innerHTML='<h2>正解だ。</h2><div class="paper"><p id="d"></p></div><button id="n">'+(i<2?'次の任務へ':'物資を受け取る')+'</button>';
+document.getElementById('d').textContent=d;document.getElementById('n').onclick=()=>i<2?quiz(i+1):final()}
+async function final(){prog(3);scrollTo(0,0);let p;try{data=await load();p=JSON.parse(await open_(await raw(keys[2]),data.prize))}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>電波のよい場所で、ページを開き直してほしい。解いたところまでは残っている。</p>';return}
+app.innerHTML=SHEEP+'<h2>任務、おつかれさま。</h2><p>ひつじが守っていた物資は、<b>お年玉</b>でした。今年もよろしく!</p>'+(p.link?'<div class="paper">'+(p.pin?'<p>パスコード</p><p class="pin" id="p"></p><p>PayPayで聞かれたら入力。3回間違えると受け取れなくなるので注意。</p>':'<p>下のボタンからPayPayで受け取れます。</p>')+'</div><a class="go" id="g" rel="noreferrer">PayPayで受け取る</a><p style="margin-top:14px">受け取りには期限があるので、お早めに。</p>':'<div class="paper"><p>物資はいま準備中。渡した人に「解けた」と伝えてください。</p></div>');
+if(p.link){document.getElementById('g').href=p.link;if(p.pin)document.getElementById('p').textContent=p.pin}}
+async function load(){const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+(async()=>{if(!token){app.innerHTML='<h2>入口が違うようだ。</h2><p>ポチ袋に入っていたQRコードから開いてください。</p>';return}
+try{data=await load()}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>ページを開き直してください。</p>';return}
+try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.token===token)keys=s.keys}catch{}
+keys.length>=3?final():keys.length?quiz(keys.length):start()})();
+</script></body></html>
