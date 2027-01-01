@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin">
 <title>極秘任務 二〇二七</title>
 <style>
 *{box-sizing:border-box;margin:0}
@@ -43,12 +43,12 @@ button.sub{background:none;border:1px solid #a8987a;color:#efe7d3;font-weight:no
 @keyframes tt{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
 #op .skip{position:absolute;right:16px;bottom:20px;width:auto;padding:10px 18px;font-size:15px;background:#0c0a08;border:1px solid #a8987a;color:#f6e6c4;display:none}
 #op.play .skip{display:block}#op.play .gate{display:none}
-#op .gate{position:absolute;left:0;right:0;margin:auto;padding:0 20px}#op .g1{bottom:calc(50% + 62px)}#op .g2{top:calc(50% + 50px)}
+#op .gate{position:absolute;left:0;right:0;margin:auto;padding:0 20px}#op .g1{bottom:calc(50% + 120px)}#op .g2{top:calc(50% + 108px)}
 #op .g2 button{font-size:15px;background:none;border:1px solid #a8987a;color:#f6e6c4;font-weight:normal}
-#sp{position:fixed;z-index:10;left:16px;right:16px;max-width:400px;margin:auto;bottom:calc(50% - 40px);height:80px}
-#sp.dock{bottom:12px}#sp iframe{display:block;width:100%;height:80px;border:0}
+#sp{position:fixed;z-index:10;left:16px;right:16px;max-width:400px;margin:auto;bottom:calc(50% - 100px);height:200px}
+#sp.dock{bottom:12px}#sp iframe{display:block;width:100%;height:200px;border:0}
 #sp button{display:none;position:absolute;right:0;top:-44px;width:auto;margin:0;padding:6px 14px;font-size:14px;background:#0c0a08;border:1px solid #a8987a;color:#f6e6c4}
-#sp.free button{display:block}body.music main{padding-bottom:170px}body.music #op .skip{bottom:108px}
+#sp.free{position:relative;left:0;right:0;bottom:0;width:calc(100% - 40px);margin:0 auto 32px;z-index:1}#sp.free button{display:block}body.music main{min-height:0}body.music #op .skip{bottom:224px}
 @media(prefers-reduced-motion:reduce){#op.play .ttl{animation:fade .1s calc(var(--t) - var(--o)) both}#op.play .sun{transition:none}@keyframes fade{from{opacity:0}to{opacity:1}}}
 </style></head><body><main>
 <header><h1>極秘任務<br>二〇二七</h1><div class="step" id="step" aria-hidden="true"><i></i><i></i><i></i></div></header>
@@ -81,17 +81,18 @@ str(38,t0,7,.1,500);str(45,t0,7,.06,500);
 for(let i=0;i<16;i++){const t=t0+i*B,v=.25+i*.018;if([0,3,4,6].includes(i%8))drum(t,v);tick(t,.1);tick(t+B/2,.05);if(i>11)drum(t+B/2,v*.7)}
 [[62,2,1.5],[66,3.5,.5],[67,4,1],[63,5,1],[62,6,2],[69,8,1.5],[70,9.5,.5],[67,10,1],[66,11,1],[63,12,1],[66,13,1],[69,14,1],[72,15,1]].forEach(([m,b,d])=>{str(m,t0+b*B,d*B+.25,.1,2200);if(b>=8)str(m-12,t0+b*B,d*B+.25,.07)});
 const e=t0+16*B;drum(e,.8);tick(e,.3);for(const m of[38,50,57,62,66,74])str(m,e,3.6,.07,2600);drum(e+.8,.4);drum(e+1.6,.25)}
-// Spotifyの曲と、曲が始まってから題字を出すまでの秒数(聞きながら調整する)
-const TRACK='spotify:track:2mQWWS1vVcskzusfFYc48X',TITLE_AT=6.4;
+// YouTubeの公式配信音源と、曲が始まってから題字を出すまでの秒数(聞きながら調整する)
+const TRACK='MuGFcUggtDs',TITLE_AT=6.4;
 function opening(){const o=document.createElement('div');o.id='op';o.innerHTML='<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0a"/><stop offset=".7" stop-color="#a33b1c"/></linearGradient></defs><rect width="400" height="800" fill="url(#sk)"/><circle class="sun" cx="200" cy="540" r="80" fill="#f2b04a"/><path d="M0 590Q110 510 220 575T400 540V800H0Z" fill="#6b2a15"/><path d="M0 660Q130 570 250 650T400 620V800H0Z" fill="#35150c"/><g fill="#0c0a08"><path d="M0 735Q170 655 400 720V800H0Z"/><circle cx="182" cy="672" r="10"/><circle cx="194" cy="667" r="11"/><circle cx="205" cy="673" r="10"/><ellipse cx="217" cy="669" rx="7" ry="8"/><path d="M182 678h4v18h-4zM202 678h4v18h-4z"/></g></svg><p class="line l1">ひつじ年、最初の指令。</p><p class="line l2">信じるのは、己のひらめきのみ。</p><div class="ttl">MEEVANT<small>極秘任務</small></div><div class="gate g1"><p>音が流れます。<br>周囲に人がいないことを確認し、<br><b>▶を押して任務を開始せよ。</b></p></div><div class="gate g2"><button id="go">曲が始まらないときはこちら</button></div><button class="skip">スキップ</button>';document.body.append(o);
 let c,end=false,on=false,ctl;
 const sp=document.createElement('div');sp.id='sp';sp.innerHTML='<button>曲を閉じる</button><div></div>';document.body.append(sp);document.body.classList.add('music');
 const shut=()=>{try{ctl&&ctl.destroy()}catch{}sp.remove();document.body.classList.remove('music')};sp.querySelector('button').onclick=shut;
 const fin=()=>{if(end)return;end=true;start();sp.classList.add('free');o.classList.add('out');setTimeout(()=>{o.remove();c&&c.close()},800)};
 const roll=(t,off)=>{on=true;o.style.setProperty('--t',t+'s');o.style.setProperty('--o',off+'s');o.classList.add('play');setTimeout(fin,(t-off+4.1)*1000)};
-window.onSpotifyIframeApiReady=api=>{if(on)return;api.createController(sp.lastChild,{uri:TRACK,width:'100%',height:80},x=>{ctl=x;
-x.addListener('playback_update',e=>{const d=e.data;if(on||d.isPaused||d.isBuffering||!(d.position>0))return;sp.classList.add('dock');roll(TITLE_AT,Math.min(d.position/1000,2))})})};
-const js=document.createElement('script');js.src='https://open.spotify.com/embed/iframe-api/v1';js.async=true;document.head.append(js);
+window.onYouTubeIframeAPIReady=()=>{if(on)return;ctl=new YT.Player(sp.lastChild,{videoId:TRACK,width:'100%',height:200,playerVars:{playsinline:1,rel:0},events:{
+onStateChange:e=>{if(e.data!==1||on)return;const w=setInterval(()=>{if(on||end)return clearInterval(w);const p=ctl.getCurrentTime();if(p>0){clearInterval(w);sp.classList.add('dock');roll(TITLE_AT,Math.min(p,2))}},60)},
+onError:()=>{o.querySelector('.g1').textContent='曲を読み込めませんでした。下のボタンから開始せよ。'}}})};
+const js=document.createElement('script');js.src='https://www.youtube.com/iframe_api';js.async=true;document.head.append(js);
 o.querySelector('#go').onclick=()=>{if(on)return;shut();try{c=new(window.AudioContext||webkitAudioContext)();c.resume();const g=c.createGain(),l=c.createDynamicsCompressor();g.gain.value=.8;g.connect(l);l.connect(c.destination);score(c,g)}catch{}roll(6.4,0)};
 o.querySelector('.skip').onclick=fin}
 function start(){prog(0);app.innerHTML=SHEEP+'<h2>あけましておめでとう。</h2><p>突然だが、きみに任務を頼みたい。</p><p>この先に、ひつじが守る<b>ある物資</b>を隠した。手に入れるには、3つの謎を解く必要がある。</p><p>ポチ袋の中身は、捨てずに手元へ置いておくこと。</p><button id="b">任務を受ける</button>';
