@@ -29,6 +29,21 @@ button.sub{background:none;border:1px solid #a8987a;color:#efe7d3;font-weight:no
 .sheep{display:block;width:150px;margin:6px auto 14px}
 .bad{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){.bad{animation:none}}
+#op{position:fixed;inset:0;z-index:9;background:#0c0a08;overflow:hidden;color:#f6e6c4;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .8s}
+#op.out{opacity:0}#op .gate{padding:24px;max-width:340px;position:relative}
+#op svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#op.play svg{opacity:1;transition:opacity 2.5s}
+#op .sun{transform:translateY(150px)}#op.play .sun{transform:none;transition:transform 8s ease-out}
+#op .line{position:absolute;left:0;right:0;top:24%;font-size:20px;letter-spacing:.12em;opacity:0}
+#op.play .line{animation:ln 2.6s both}#op.play .l2{animation-delay:3s}#op.play .l1{animation-delay:.5s}
+@keyframes ln{0%,100%{opacity:0}25%,75%{opacity:1}}
+#op .ttl{position:absolute;left:0;right:0;top:36%;opacity:0;font-weight:bold;font-size:clamp(38px,13.5vw,92px);line-height:1.2;letter-spacing:.04em;text-shadow:0 2px 18px #000}
+#op .ttl small{display:block;font-size:17px;letter-spacing:.3em;font-weight:normal;margin-top:10px}
+#op.play .ttl{animation:tt .5s 6.4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tt{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
+#op .skip{position:absolute;right:16px;bottom:20px;width:auto;padding:10px 18px;font-size:15px;background:#0c0a08;border:1px solid #a8987a;color:#f6e6c4;display:none}
+#op.play .skip{display:block}#op.play .gate{display:none}
+@media(prefers-reduced-motion:reduce){#op.play .ttl{animation:ln .1s 6.4s both;animation-name:fade}#op.play .sun{transition:none}@keyframes fade{from{opacity:0}to{opacity:1}}}
 </style></head><body><main>
 <header><h1>極秘任務<br>二〇二七</h1><div class="step" id="step" aria-hidden="true"><i></i><i></i><i></i></div></header>
 <section id="app" aria-live="polite">読み込み中…</section>
@@ -50,6 +65,20 @@ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(salt),itera
 let data,keys=[];const SK='nazo2027';
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify({token,keys}))}catch{}};
 const prog=n=>document.querySelectorAll('#step i').forEach((e,i)=>e.classList.toggle('on',i<n));
+// オープニング曲(オリジナル。音源ファイルは使わず、その場で合成する)
+function score(c,out){const t0=c.currentTime+.08,B=.4,n=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=n.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+const env=(t,a,d,v)=>{const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g};
+const str=(m,t,d,v,cut=1500)=>{const g=env(t,.06,d,v),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.connect(g);for(const det of[-7,0,7]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((m-69)/12);o.detune.value=det;o.connect(f);o.start(t);o.stop(t+d)}};
+const drum=(t,v)=>{const o=c.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.25);o.connect(env(t,.004,.55,v));o.start(t);o.stop(t+.6)};
+const tick=(t,v)=>{const b=c.createBufferSource(),f=c.createBiquadFilter();b.buffer=n;f.type='bandpass';f.frequency.value=3200;b.connect(f);f.connect(env(t,.002,.09,v));b.start(t);b.stop(t+.1)};
+str(38,t0,7,.1,500);str(45,t0,7,.06,500);
+for(let i=0;i<16;i++){const t=t0+i*B,v=.25+i*.018;if([0,3,4,6].includes(i%8))drum(t,v);tick(t,.1);tick(t+B/2,.05);if(i>11)drum(t+B/2,v*.7)}
+[[62,2,1.5],[66,3.5,.5],[67,4,1],[63,5,1],[62,6,2],[69,8,1.5],[70,9.5,.5],[67,10,1],[66,11,1],[63,12,1],[66,13,1],[69,14,1],[72,15,1]].forEach(([m,b,d])=>{str(m,t0+b*B,d*B+.25,.1,2200);if(b>=8)str(m-12,t0+b*B,d*B+.25,.07)});
+const e=t0+16*B;drum(e,.8);tick(e,.3);for(const m of[38,50,57,62,66,74])str(m,e,3.6,.07,2600);drum(e+.8,.4);drum(e+1.6,.25)}
+function opening(){const o=document.createElement('div');o.id='op';o.innerHTML='<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0a"/><stop offset=".7" stop-color="#a33b1c"/></linearGradient></defs><rect width="400" height="800" fill="url(#sk)"/><circle class="sun" cx="200" cy="540" r="80" fill="#f2b04a"/><path d="M0 590Q110 510 220 575T400 540V800H0Z" fill="#6b2a15"/><path d="M0 660Q130 570 250 650T400 620V800H0Z" fill="#35150c"/><g fill="#0c0a08"><path d="M0 735Q170 655 400 720V800H0Z"/><circle cx="182" cy="672" r="10"/><circle cx="194" cy="667" r="11"/><circle cx="205" cy="673" r="10"/><ellipse cx="217" cy="669" rx="7" ry="8"/><path d="M182 678h4v18h-4zM202 678h4v18h-4z"/></g></svg><p class="line l1">ひつじ年、最初の指令。</p><p class="line l2">信じるのは、己のひらめきのみ。</p><div class="ttl">MEEVANT<small>極秘任務</small></div><div class="gate"><p>音が流れます。<br>周囲に人がいないことを確認せよ。</p><button id="go">開封する</button></div><button class="skip">スキップ</button>';document.body.append(o);
+let c,end=false;const fin=()=>{if(end)return;end=true;start();o.classList.add('out');setTimeout(()=>{o.remove();c&&c.close()},800)};
+o.querySelector('#go').onclick=()=>{try{c=new(window.AudioContext||webkitAudioContext)();c.resume();const g=c.createGain(),l=c.createDynamicsCompressor();g.gain.value=.8;g.connect(l);l.connect(c.destination);score(c,g)}catch{}o.classList.add('play');setTimeout(fin,10500)};
+o.querySelector('.skip').onclick=fin}
 function start(){prog(0);app.innerHTML=SHEEP+'<h2>あけましておめでとう。</h2><p>突然だが、きみに任務を頼みたい。</p><p>この先に、ひつじが守る<b>ある物資</b>を隠した。手に入れるには、3つの謎を解く必要がある。</p><p>ポチ袋の中身は、捨てずに手元へ置いておくこと。</p><button id="b">任務を受ける</button>';
 document.getElementById('b').onclick=()=>quiz(0)}
 function quiz(i){prog(i);const q=Q[i];let h=0;
@@ -68,5 +97,5 @@ async function load(){const r=await fetch('data.json?'+Date.now(),{cache:'no-sto
 (async()=>{if(!token){app.innerHTML='<h2>入口が違うようだ。</h2><p>ポチ袋に入っていたQRコードから開いてください。</p>';return}
 try{data=await load()}catch{app.innerHTML='<h2>通信に失敗した。</h2><p>ページを開き直してください。</p>';return}
 try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.token===token)keys=s.keys}catch{}
-keys.length>=3?final():keys.length?quiz(keys.length):start()})();
+keys.length>=3?final():keys.length?quiz(keys.length):opening()})();
 </script></body></html>
