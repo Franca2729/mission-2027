@@ -35,13 +35,13 @@ button:disabled{opacity:.55}button.sub{background:none;border:1px solid #6d5d3c;
 #cut.v{opacity:1;pointer-events:auto}#cut u{display:block;width:150px;height:3px;background:#3a332a;overflow:hidden}#cut u:after{content:"";display:block;width:45%;height:100%;background:var(--r);animation:bar 1s linear infinite}#cut.mute>*{visibility:hidden}
 @keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
 #end{position:fixed;inset:0;background:#000;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#end .ng{font-size:min(21vw,110px);font-weight:bold;color:#e0281c;line-height:1.2;white-space:nowrap;animation:tt .35s both}#end .bt{font-size:19px;margin-top:22px;opacity:0;transition:opacity .8s}#end .bt.v{opacity:1}
+#end .win{font-size:min(21vw,110px);font-weight:bold;color:var(--g);line-height:1.2;white-space:nowrap;animation:tt .35s both}
 #end .hq{text-align:left;width:100%;max-width:400px}#end .hq h2{color:var(--g);font-size:21px;border-bottom:1px solid var(--g);padding-bottom:8px}
 body.warm{background:#fbf3e2;color:#33231b}body.warm header{display:none}
 .fin{text-align:center;padding-top:16px}.fin .sun{display:block;width:100%;max-width:330px;margin:10px auto 22px}.fin h1{margin:0;color:#a87716;font-size:clamp(24px,7.6vw,34px);white-space:nowrap}.fin h2{font-size:min(7.7vw,29px);margin-bottom:10px;white-space:nowrap}.fin p{white-space:pre-line;font-size:19px}
 .fin .panel{border:2px solid var(--r);background:#fff;padding:16px;margin-top:22px}.fin .panel p{font-size:16px;white-space:normal}.num{font-size:42px!important;letter-spacing:.22em;padding-left:.22em;font-family:ui-monospace,monospace;line-height:1.4}body.warm :focus-visible{outline-color:#33231b}
 .bad{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-@media(prefers-reduced-motion:reduce){.bad,#end .ng,#cut u:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.bad,#end .win,#cut u:after{animation:none}}
 #op{position:fixed;inset:0;z-index:9;background:#0c0a08;overflow:hidden;color:#f6e6c4;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .8s}
 #op.out{opacity:0}#op .gate{padding:24px;max-width:340px;position:relative}
 #op svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
@@ -98,7 +98,7 @@ await t;busy=false;$('ok').disabled=false;$('m').textContent='照合失敗。も
 function passed(i){if(i===2){stopMusic();return cut(ending,900,true)}cut(()=>ok(i))}
 function ok(i){prog(i+1);const c=C[i+1];report(c.ok,c.btn,()=>{if(i===1){st.got=true;save()}cut(()=>quiz(i+1))})}
 async function ending(){prog(3);const c=C[3],e=document.createElement('div');app.innerHTML='';e.id='end';document.body.append(e);await W(700);
-e.innerHTML='<div class="ng"></div><div class="bt"></div>';e.firstChild.textContent=c.fail;e.lastChild.textContent=c.but;await W(2300);e.lastChild.classList.add('v');await W(3000);
+e.innerHTML='<div class="win"></div>';e.firstChild.textContent=c.stamp;await W(2300);
 e.innerHTML='';await W(600);e.innerHTML='<div class="hq"><h2></h2><div></div></div>';e.querySelector('h2').textContent=c.hq;await W(500);await type(e.querySelector('.hq div'),c.lines);await W(1900);
 st.ended=true;save();complete();e.style.transition='opacity 1.4s';e.style.opacity=0;await W(1400);e.remove()}
 const SHEEP='<svg class="sun" viewBox="0 0 330 210" role="img" aria-label="初日の出とひつじ"><circle cx="165" cy="105" r="92" fill="#d93a26"/><path d="M0 172Q80 138 165 160T330 150V210H0Z" fill="#e2b04a"/><g fill="#fffdf7" stroke="#33231b" stroke-width="3"><path d="M128 92a20 20 0 0 1 30-14a22 22 0 0 1 36 2a20 20 0 0 1 24 26a19 19 0 0 1-8 34a22 22 0 0 1-34 8a24 24 0 0 1-36-3a20 20 0 0 1-22-22a20 20 0 0 1 10-31z"/></g><g fill="#33231b"><rect x="146" y="148" width="8" height="24" rx="3"/><rect x="182" y="148" width="8" height="24" rx="3"/><ellipse cx="222" cy="106" rx="18" ry="22"/><ellipse cx="203" cy="93" rx="11" ry="6" transform="rotate(25 203 93)"/></g><g fill="none" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"><path d="M214 102q4-5 8 0M227 102q4-5 7 0M219 115q5 5 10 0"/></g></svg>';
